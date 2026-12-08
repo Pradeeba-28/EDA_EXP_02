@@ -13,324 +13,158 @@ To analyze Netflix dataset and compare movies vs TV shows, top producing countri
   5)Visualize with bar & line charts.
 
 **Program**
-**Part A - Basic and Intermediate data analysis**
-1. Load and explore Dataset
 ```python
+
 import pandas as pd
 import numpy as np
 df = pd.read_csv("netflix_titles.csv")
 
-print(df.head())
-print(df.tail())
-print(df.shape)
-print(df.columns)
-print(df.dtypes)
+# PART A – BASIC AND INTERMEDIATE DATA ANALYSIS
+
+# Q1. Load and Explore Dataset
+print("Q1")
+print(df.head(), df.tail(), df.shape, df.columns, df.dtypes)
 df.info()
 print(df.describe())
-```
 
-2. Analyze missing values
-```python
-# Identify missing values
+# Q2. Missing Values
+print("\nQ2")
 print(df.isnull().sum())
+print(df.isnull().mean() * 100)
 
-# Calculate missing value percentages
-print((df.isnull().sum() / len(df)) * 100)
-
-# Create a DataFrame by dropping rows with missing director and country
 df_dropped = df.dropna(subset=["director", "country"])
-print(df_dropped.shape)
 
-# Fill missing values
-df["director"] = df["director"].fillna("Unknown")
-df["country"] = df["country"].fillna("Unknown")
-df["cast"] = df["cast"].fillna("Unknown")
-df["rating"] = df["rating"].fillna("Unknown")
+df[["director", "country", "cast", "rating"]] = df[
+    ["director", "country", "cast", "rating"]
+].fillna("Unknown")
 
-print(df.isnull().sum())
-```
+# Q3. Indexing and Selection
+print("\nQ3")
+print(df[["title", "country", "release_year"]].head())
+print(df.loc[100:120, ["title", "country", "release_year"]].head())
+print(df.iloc[100:121, [2, 5, 7]].head())
 
-3.Perform data indexing and selection
-```python
-# Display selected columns
-print(df[["title", "country", "release_year"]])
+# Q4. Create New Columns
+print("\nQ4")
+df["Movie Age"] = 2026 - df["release_year"]
+df["Is Recent Content"] = df["release_year"] >= 2021
 
-# Retrieve rows from index 100 to 120
-print(df.iloc[100:121])
+print(df["Movie Age"].mean())
+print(df.loc[df["release_year"].idxmin(), "title"])
+print(df.loc[df["release_year"].idxmax(), "title"])
 
-# Label-based indexing using loc
-print(df.loc[100:120, ["title", "country", "release_year"]])
-
-# Position-based indexing using iloc
-print(df.iloc[100:121, [2, 5, 7]])
-```
-
-4.Create new columns
-```python
-# Display selected columns
-print(df[["title", "country", "release_year"]])
-
-# Retrieve rows from index 100 to 120
-print(df.iloc[100:121])
-
-# Label-based indexing using loc
-print(df.loc[100:120, ["title", "country", "release_year"]])
-
-# Position-based indexing using iloc
-print(df.iloc[100:121, [2, 5, 7]])
-```
-Q4. Create New Columns
-```python
-# Create Movie Age column
-df["Movie Age"] = pd.Timestamp.now().year - df["release_year"]
-
-# Create Is Recent Content column (released within the last 5 years)
-df["Is Recent Content"] = df["release_year"] >= pd.Timestamp.now().year - 5
-
-# Calculate average Movie Age
-print("Average Movie Age:", df["Movie Age"].mean())
-
-# Find oldest content
-print("Oldest Content:")
-print(df.loc[df["release_year"].idxmin(), ["title", "release_year"]])
-
-# Find newest content
-print("Newest Content:")
-print(df.loc[df["release_year"].idxmax(), ["title", "release_year"]])
-```
-5. Perform Dataframe sorting and ranking
-```python
-# Sort by release year in ascending order
-print(df.sort_values("release_year", ascending=True))
-
-# Sort by release year in descending order
-print(df.sort_values("release_year", ascending=False))
-
-# Top 10 most recently released titles
+# Q5. Sorting and Ranking
+print("\nQ5")
+print(df.sort_values("release_year").head(10))
+print(df.sort_values("release_year", ascending=False).head(10))
 print(df.nlargest(10, "release_year")[["title", "release_year"]])
-
-# Top 10 oldest titles
 print(df.nsmallest(10, "release_year")[["title", "release_year"]])
-```
 
-6. Analyze duplicate records
-```python
-# Identify duplicate records
-print(df.duplicated())
-
-# Count duplicate rows
-print("Number of duplicates:", df.duplicated().sum())
-
-# Remove duplicate records
+# Q6. Duplicate Records
+print("\nQ6")
+print(df.duplicated().sum())
 df_no_duplicates = df.drop_duplicates()
 
-print("Shape after removing duplicates:", df_no_duplicates.shape)
-```
-
-7. Combine dataframes
-```python
-# Identify duplicate records
-print(df.duplicated())
-
-# Count duplicate rows
-print("Number of duplicates:", df.duplicated().sum())
-
-# Remove duplicate records
-df_no_duplicates = df.drop_duplicates()
-
-print("Shape after removing duplicates:", df_no_duplicates.shape)
-
-Q7. Combine DataFrames
-
-# Separate Movies and TV Shows
+# Q7. Combine DataFrames
+print("\nQ7")
 movies = df[df["type"] == "Movie"]
 tv_shows = df[df["type"] == "TV Show"]
 
-# Concatenate Movies and TV Shows
-combined_df = pd.concat([movies, tv_shows], ignore_index=True)
+combined = pd.concat([movies, tv_shows])
+merged = pd.merge(df[["title", "director"]],
+                  df[["title", "country"]], on="title")
 
-print(combined_df)
+print(combined.head())
+print(merged.head())
 
-# Create Title and Director DataFrame
-title_director = df[["title", "director"]].drop_duplicates()
-
-# Create Title and Country DataFrame
-title_country = df[["title", "country"]].drop_duplicates()
-
-# Merge both DataFrames using title
-merged_df = pd.merge(title_director, title_country, on="title")
-
-print(merged_df)
+# Q8. Statistical Analysis
+print("\nQ8")
+print(df["release_year"].agg(["min", "max", "mean", "median", "std"]))
+print(df["release_year"].value_counts().head(10))
 ```
 
-8. Perform basic statistical analysis
 ```python
-# Minimum release year
-print("Minimum:", df["release_year"].min())
+# PART B – ADVANCED DATA ANALYSIS
 
-# Maximum release year
-print("Maximum:", df["release_year"].max())
+# Q9. Cast Analysis
+print("\nQ9")
+actors = df[df["cast"] != "Unknown"][["title", "cast"]].copy()
+actors["cast"] = actors["cast"].str.split(",")
+actors = actors.explode("cast")
+actors["cast"] = actors["cast"].str.strip()
 
-# Mean release year
-print("Mean:", df["release_year"].mean())
+print(actors.groupby("cast")["title"].nunique().nlargest(10))
 
-# Median release year
-print("Median:", df["release_year"].median())
 
-# Standard deviation
-print("Standard Deviation:", df["release_year"].std())
+# Q10. Duration Analysis
+print("\nQ10")
+df["Runtime"] = pd.to_numeric(df["duration"].str.extract(r"(\d+)\s*min")[0])
+df["Seasons"] = pd.to_numeric(df["duration"].str.extract(r"(\d+)\s*Seasons?")[0])
 
-# Distribution of content based on release year
-print(df["release_year"].value_counts().sort_index())
-```
-**Part B - Advanced data analysis**  
-9. Cast analysis using GroupBy
-```python
-cast_df = df[df["cast"] != "Unknown"][["title", "cast"]].copy()
+movies = df[df["type"] == "Movie"]
+shows = df[df["type"] == "TV Show"]
 
-cast_df["actor"] = cast_df["cast"].str.split(",")
+print(movies["Runtime"].agg(["mean", "median", "min", "max"]))
+print(shows.groupby("Seasons")["title"].count())
 
-cast_df = cast_df.explode("actor")
-
-cast_df["actor"] = cast_df["actor"].str.strip()
-
-actor_count = cast_df.groupby("actor")["title"].nunique()
-
-print(actor_count.sort_values(ascending=False).head(10))
-```
-10. Duration Analysis using GroupBy and Pivot Table
-```python
-duration_df = df[["title", "type", "duration"]].copy()
-
-duration_df["Movie Runtime"] = pd.to_numeric(
-    duration_df["duration"].str.extract(r"(\d+)\s*min", expand=False)
-)
-
-duration_df["Seasons"] = pd.to_numeric(
-    duration_df["duration"].str.extract(r"(\d+)\s*Season", expand=False)
-)
-
-movie_duration = duration_df[duration_df["type"] == "Movie"]
-show_duration = duration_df[duration_df["type"] == "TV Show"]
-
-print(movie_duration["Movie Runtime"].describe())
-
-print("Mean:", movie_duration["Movie Runtime"].mean())
-print("Median:", movie_duration["Movie Runtime"].median())
-print("Minimum:", movie_duration["Movie Runtime"].min())
-print("Maximum:", movie_duration["Movie Runtime"].max())
-
-print(show_duration.groupby("Seasons")["title"].count())
-
-Q1 = movie_duration["Movie Runtime"].quantile(0.25)
-Q3 = movie_duration["Movie Runtime"].quantile(0.75)
+Q1 = movies["Runtime"].quantile(0.25)
+Q3 = movies["Runtime"].quantile(0.75)
 IQR = Q3 - Q1
 
-print("IQR:", IQR)
+print(movies[(movies["Runtime"] < Q1 - 1.5*IQR) |
+             (movies["Runtime"] > Q3 + 1.5*IQR)][["title", "Runtime"]].head())
 
-outliers = movie_duration[
-    (movie_duration["Movie Runtime"] < Q1 - 1.5 * IQR) |
-    (movie_duration["Movie Runtime"] > Q3 + 1.5 * IQR)
-]
+print(df.pivot_table(index="type", values=["Runtime", "Seasons"]))
 
-print(outliers[["title", "Movie Runtime"]])
 
-duration_pivot = pd.pivot_table(
-    duration_df,
-    index="type",
-    values=["Movie Runtime", "Seasons"],
-    aggfunc="mean"
-)
+# Q11. Country and Genre Analysis
+print("\nQ11")
+countries = df[df["country"] != "Unknown"][["title", "country", "type"]].copy()
+countries["country"] = countries["country"].str.split(",")
+countries = countries.explode("country")
+countries["country"] = countries["country"].str.strip()
 
-print(duration_pivot)
-```
-11. Country and Genre Analysis using GroupBy and Pivot Table
-```python
-country_df = df[["title", "type", "country"]].copy()
+print(countries.groupby("country")["title"].nunique().nlargest(10))
 
-country_df["country"] = country_df["country"].str.split(",")
-country_df = country_df.explode("country")
-country_df["country"] = country_df["country"].str.strip()
+genres = df[["title", "type", "listed_in"]].copy()
+genres["listed_in"] = genres["listed_in"].str.split(",")
+genres = genres.explode("listed_in")
+genres["listed_in"] = genres["listed_in"].str.strip()
 
-top_countries = country_df.groupby("country")["title"].nunique()
+print(genres["listed_in"].value_counts().head(10))
+print(genres.pivot_table(index="listed_in", columns="type",
+                         values="title", aggfunc="nunique", fill_value=0).head(10))
 
-print(top_countries.sort_values(ascending=False).head(10))
 
-genre_df = df[["title", "type", "listed_in"]].copy()
+# Q12. Relationship Analysis
+print("\nQ12")
+rel = df[df["country"] != "Unknown"][
+    ["title", "country", "type", "rating", "release_year"]
+].copy()
 
-genre_df["genre"] = genre_df["listed_in"].str.split(",")
-genre_df = genre_df.explode("genre")
-genre_df["genre"] = genre_df["genre"].str.strip()
+rel["country"] = rel["country"].str.split(",")
+rel = rel.explode("country")
+rel["country"] = rel["country"].str.strip()
 
-top_genres = genre_df.groupby("genre")["title"].nunique()
+multi = rel.set_index(["country", "type"])
 
-print(top_genres.sort_values(ascending=False).head(10))
+print(multi.groupby(level=[0, 1])["title"].nunique().head(10))
+print(multi.loc[multi.index[0]])
 
-genre_pivot = pd.pivot_table(
-    genre_df,
-    index="genre",
-    columns="type",
-    values="title",
-    aggfunc="nunique",
-    fill_value=0
-)
+print(df.pivot_table(index="rating", columns="type",
+                     values="title", aggfunc="nunique", fill_value=0))
 
-print(genre_pivot)
-```
-12. Relationship Analysis using MultiIndex and Pivot Table
-```python
-relationship_df = df[["title", "type", "rating", "country", "release_year"]].copy()
+print(rel.pivot_table(index="country", columns=["type", "rating"],
+                      values="title", aggfunc="nunique", fill_value=0).head(10))
 
-relationship_df["country"] = relationship_df["country"].str.split(",")
-relationship_df = relationship_df.explode("country")
-relationship_df["country"] = relationship_df["country"].str.strip()
+year_pivot = df.pivot_table(index="release_year", columns="type",
+                            values="title", aggfunc="count", fill_value=0)
+print(year_pivot.tail(10))
 
-multi_df = relationship_df.set_index(["country", "type"])
+print(multi.groupby(level=[0, 1])["title"].nunique().unstack(fill_value=0).head(10))
 
-country_type = multi_df.groupby(level=["country", "type"])["title"].nunique()
+print("\nALL QUESTIONS COMPLETED!")
 
-print(country_type)
-
-print(country_type.loc[country_type.index[0]])
-
-rating_distribution = df.groupby(["type", "rating"])["title"].nunique()
-
-print(rating_distribution)
-
-rating_pivot = pd.pivot_table(
-    df,
-    index="rating",
-    columns="type",
-    values="title",
-    aggfunc="nunique",
-    fill_value=0
-)
-
-print(rating_pivot)
-
-country_rating_pivot = pd.pivot_table(
-    relationship_df,
-    index="country",
-    columns=["type", "rating"],
-    values="title",
-    aggfunc="nunique",
-    fill_value=0
-)
-
-print(country_rating_pivot)
-
-year_pivot = pd.pivot_table(
-    df,
-    index="release_year",
-    columns="type",
-    values="title",
-    aggfunc="count",
-    fill_value=0
-)
-
-print(year_pivot)
-
-print(country_type.unstack(fill_value=0))
 ```
 
 **Ouptut**
