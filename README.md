@@ -168,6 +168,23 @@ print("\nALL QUESTIONS COMPLETED!")
 ```
 
 **Ouptut**
+<img width="717" height="740" alt="image" src="https://github.com/user-attachments/assets/4f70ca2f-0bb9-455c-9cc3-df76fffe0b1d" />
+<img width="911" height="731" alt="image" src="https://github.com/user-attachments/assets/99456a4f-8c6c-4614-bece-3425360c9365" />
+<img width="972" height="735" alt="image" src="https://github.com/user-attachments/assets/f15d5857-20d7-4db1-bfe8-724ebf7ca1de" />
+<img width="803" height="717" alt="image" src="https://github.com/user-attachments/assets/e39897fa-fa05-4f1d-9bd8-f56bee6f2dc2" />
+<img width="802" height="742" alt="image" src="https://github.com/user-attachments/assets/b8f152fd-1cb9-4957-b6f5-62694b1480b0" />
+<img width="737" height="746" alt="image" src="https://github.com/user-attachments/assets/efdc604f-5aaa-42eb-a61c-c723d3959b59" />
+<img width="888" height="742" alt="image" src="https://github.com/user-attachments/assets/1e525f02-487f-44c7-aad1-11b26ec1631a" />
+<img width="967" height="733" alt="image" src="https://github.com/user-attachments/assets/dd246009-08a3-4c82-a7fe-3b6a575fbd59" />
+<img width="782" height="705" alt="image" src="https://github.com/user-attachments/assets/fb1748b4-9a2b-4d08-ab0d-f399f7a2ed2c" />
+<img width="763" height="746" alt="image" src="https://github.com/user-attachments/assets/36d65c9c-3f1f-43d0-b21c-3740075ca439" />
+<img width="801" height="750" alt="image" src="https://github.com/user-attachments/assets/28b22393-2cd3-4758-816d-c45815ec604d" />
+<img width="762" height="747" alt="image" src="https://github.com/user-attachments/assets/1f5d7e3e-69c8-4688-95c4-0600e6b8fa0a" />
+<img width="668" height="732" alt="image" src="https://github.com/user-attachments/assets/92f38fab-5f88-4b23-90a1-522a25576eff" />
+<img width="802" height="745" alt="image" src="https://github.com/user-attachments/assets/c79e0ce9-f309-4d05-88d6-be75a498bcac" />
+<img width="807" height="747" alt="image" src="https://github.com/user-attachments/assets/3e8d62e4-6bea-4e11-b9d3-bbd39154603f" />
+<img width="1045" height="261" alt="image" src="https://github.com/user-attachments/assets/04f40a8b-02c3-4687-bb5d-253bb9d382c5" />
 
-**Result**
+
+**Result**  
 Helps Netflix in content planning & investments.
