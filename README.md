@@ -183,146 +183,58 @@ print("Standard Deviation:", df["release_year"].std())
 # Distribution of content based on release year
 print(df["release_year"].value_counts().sort_index())
 ```
-**Part B - Advanced data analysis**
-9. Cast analysis using groupby
+**Part B - Advanced data analysis**  
+9. Cast analysis using GroupBy
 ```python
-# Minimum release year
-print("Minimum:", df["release_year"].min())
-
-# Maximum release year
-print("Maximum:", df["release_year"].max())
-
-# Mean release year
-print("Mean:", df["release_year"].mean())
-
-# Median release year
-print("Median:", df["release_year"].median())
-
-# Standard deviation
-print("Standard Deviation:", df["release_year"].std())
-
-# Distribution of content based on release year
-print(df["release_year"].value_counts().sort_index())
-
-Part B – Advanced Data Analysis
-
-Q9. Cast Analysis using GroupBy
-
-# Select title and cast columns
 cast_df = df[df["cast"] != "Unknown"][["title", "cast"]].copy()
 
-# Split actor names
 cast_df["actor"] = cast_df["cast"].str.split(",")
 
-# Separate individual actors into rows
 cast_df = cast_df.explode("actor")
 
-# Remove extra spaces
 cast_df["actor"] = cast_df["actor"].str.strip()
 
-# Count titles for each actor
 actor_count = cast_df.groupby("actor")["title"].nunique()
 
-# Sort actors by number of appearances
-actor_count = actor_count.sort_values(ascending=False)
-
-# Display top 10 actors
-print(actor_count.head(10))
+print(actor_count.sort_values(ascending=False).head(10))
 ```
-
-10. Duration analysis using groupby and pivot table
+10. Duration Analysis using GroupBy and Pivot Table
 ```python
-# Minimum release year
-print("Minimum:", df["release_year"].min())
-
-# Maximum release year
-print("Maximum:", df["release_year"].max())
-
-# Mean release year
-print("Mean:", df["release_year"].mean())
-
-# Median release year
-print("Median:", df["release_year"].median())
-
-# Standard deviation
-print("Standard Deviation:", df["release_year"].std())
-
-# Distribution of content based on release year
-print(df["release_year"].value_counts().sort_index())
-
-Part B – Advanced Data Analysis
-
-Q9. Cast Analysis using GroupBy
-
-# Select title and cast columns
-cast_df = df[df["cast"] != "Unknown"][["title", "cast"]].copy()
-
-# Split actor names
-cast_df["actor"] = cast_df["cast"].str.split(",")
-
-# Separate individual actors into rows
-cast_df = cast_df.explode("actor")
-
-# Remove extra spaces
-cast_df["actor"] = cast_df["actor"].str.strip()
-
-# Count titles for each actor
-actor_count = cast_df.groupby("actor")["title"].nunique()
-
-# Sort actors by number of appearances
-actor_count = actor_count.sort_values(ascending=False)
-
-# Display top 10 actors
-print(actor_count.head(10))
-
-Q10. Duration Analysis using GroupBy and Pivot Table
-
-# Create a copy of required columns
 duration_df = df[["title", "type", "duration"]].copy()
 
-# Extract movie runtime in minutes
 duration_df["Movie Runtime"] = pd.to_numeric(
     duration_df["duration"].str.extract(r"(\d+)\s*min", expand=False)
 )
 
-# Extract number of seasons
 duration_df["Seasons"] = pd.to_numeric(
     duration_df["duration"].str.extract(r"(\d+)\s*Season", expand=False)
 )
 
-# Separate Movies and TV Shows
 movie_duration = duration_df[duration_df["type"] == "Movie"]
 show_duration = duration_df[duration_df["type"] == "TV Show"]
 
-# Descriptive statistics of movie runtime
 print(movie_duration["Movie Runtime"].describe())
 
-# Mean, median, minimum and maximum runtime
 print("Mean:", movie_duration["Movie Runtime"].mean())
 print("Median:", movie_duration["Movie Runtime"].median())
 print("Minimum:", movie_duration["Movie Runtime"].min())
 print("Maximum:", movie_duration["Movie Runtime"].max())
 
-# Analyze TV Shows based on seasons
 print(show_duration.groupby("Seasons")["title"].count())
 
-# Calculate IQR
 Q1 = movie_duration["Movie Runtime"].quantile(0.25)
 Q3 = movie_duration["Movie Runtime"].quantile(0.75)
-
 IQR = Q3 - Q1
+
 print("IQR:", IQR)
 
-# Identify movie runtime outliers
 outliers = movie_duration[
     (movie_duration["Movie Runtime"] < Q1 - 1.5 * IQR) |
     (movie_duration["Movie Runtime"] > Q3 + 1.5 * IQR)
 ]
 
-print("Movie Runtime Outliers:")
 print(outliers[["title", "Movie Runtime"]])
 
-# Create pivot table
 duration_pivot = pd.pivot_table(
     duration_df,
     index="type",
@@ -332,145 +244,28 @@ duration_pivot = pd.pivot_table(
 
 print(duration_pivot)
 ```
-11. Country and Genre analysis using groupby and pivot table
+11. Country and Genre Analysis using GroupBy and Pivot Table
 ```python
-# Minimum release year
-print("Minimum:", df["release_year"].min())
-
-# Maximum release year
-print("Maximum:", df["release_year"].max())
-
-# Mean release year
-print("Mean:", df["release_year"].mean())
-
-# Median release year
-print("Median:", df["release_year"].median())
-
-# Standard deviation
-print("Standard Deviation:", df["release_year"].std())
-
-# Distribution of content based on release year
-print(df["release_year"].value_counts().sort_index())
-
-Part B – Advanced Data Analysis
-
-Q9. Cast Analysis using GroupBy
-
-# Select title and cast columns
-cast_df = df[df["cast"] != "Unknown"][["title", "cast"]].copy()
-
-# Split actor names
-cast_df["actor"] = cast_df["cast"].str.split(",")
-
-# Separate individual actors into rows
-cast_df = cast_df.explode("actor")
-
-# Remove extra spaces
-cast_df["actor"] = cast_df["actor"].str.strip()
-
-# Count titles for each actor
-actor_count = cast_df.groupby("actor")["title"].nunique()
-
-# Sort actors by number of appearances
-actor_count = actor_count.sort_values(ascending=False)
-
-# Display top 10 actors
-print(actor_count.head(10))
-
-Q10. Duration Analysis using GroupBy and Pivot Table
-
-# Create a copy of required columns
-duration_df = df[["title", "type", "duration"]].copy()
-
-# Extract movie runtime in minutes
-duration_df["Movie Runtime"] = pd.to_numeric(
-    duration_df["duration"].str.extract(r"(\d+)\s*min", expand=False)
-)
-
-# Extract number of seasons
-duration_df["Seasons"] = pd.to_numeric(
-    duration_df["duration"].str.extract(r"(\d+)\s*Season", expand=False)
-)
-
-# Separate Movies and TV Shows
-movie_duration = duration_df[duration_df["type"] == "Movie"]
-show_duration = duration_df[duration_df["type"] == "TV Show"]
-
-# Descriptive statistics of movie runtime
-print(movie_duration["Movie Runtime"].describe())
-
-# Mean, median, minimum and maximum runtime
-print("Mean:", movie_duration["Movie Runtime"].mean())
-print("Median:", movie_duration["Movie Runtime"].median())
-print("Minimum:", movie_duration["Movie Runtime"].min())
-print("Maximum:", movie_duration["Movie Runtime"].max())
-
-# Analyze TV Shows based on seasons
-print(show_duration.groupby("Seasons")["title"].count())
-
-# Calculate IQR
-Q1 = movie_duration["Movie Runtime"].quantile(0.25)
-Q3 = movie_duration["Movie Runtime"].quantile(0.75)
-
-IQR = Q3 - Q1
-print("IQR:", IQR)
-
-# Identify movie runtime outliers
-outliers = movie_duration[
-    (movie_duration["Movie Runtime"] < Q1 - 1.5 * IQR) |
-    (movie_duration["Movie Runtime"] > Q3 + 1.5 * IQR)
-]
-
-print("Movie Runtime Outliers:")
-print(outliers[["title", "Movie Runtime"]])
-
-# Create pivot table
-duration_pivot = pd.pivot_table(
-    duration_df,
-    index="type",
-    values=["Movie Runtime", "Seasons"],
-    aggfunc="mean"
-)
-
-print(duration_pivot)
-
-Q11. Country and Genre Analysis using GroupBy and Pivot Table
-
-# Create country DataFrame
 country_df = df[["title", "type", "country"]].copy()
 
-# Split country names
 country_df["country"] = country_df["country"].str.split(",")
-
-# Separate individual countries into rows
 country_df = country_df.explode("country")
-
-# Remove extra spaces
 country_df["country"] = country_df["country"].str.strip()
 
-# Identify top 10 countries
 top_countries = country_df.groupby("country")["title"].nunique()
 
 print(top_countries.sort_values(ascending=False).head(10))
 
-# Create genre DataFrame
 genre_df = df[["title", "type", "listed_in"]].copy()
 
-# Split genre names
 genre_df["genre"] = genre_df["listed_in"].str.split(",")
-
-# Separate individual genres into rows
 genre_df = genre_df.explode("genre")
-
-# Remove extra spaces
 genre_df["genre"] = genre_df["genre"].str.strip()
 
-# Identify top 10 genres
 top_genres = genre_df.groupby("genre")["title"].nunique()
 
 print(top_genres.sort_values(ascending=False).head(10))
 
-# Create pivot table to compare Movies and TV Shows by genre
 genre_pivot = pd.pivot_table(
     genre_df,
     index="genre",
@@ -482,37 +277,26 @@ genre_pivot = pd.pivot_table(
 
 print(genre_pivot)
 ```
-12. Relationship analysis using multi index and pivot table
+12. Relationship Analysis using MultiIndex and Pivot Table
 ```python
-# Create a DataFrame with required columns
 relationship_df = df[["title", "type", "rating", "country", "release_year"]].copy()
 
-# Split country names into individual entries
 relationship_df["country"] = relationship_df["country"].str.split(",")
-
-# Separate countries into rows
 relationship_df = relationship_df.explode("country")
-
-# Remove extra spaces
 relationship_df["country"] = relationship_df["country"].str.strip()
 
-# Create MultiIndex using Country and Type
 multi_df = relationship_df.set_index(["country", "type"])
 
-# Analyze content by Country and Type
 country_type = multi_df.groupby(level=["country", "type"])["title"].nunique()
 
 print(country_type)
 
-# Demonstrate label-based indexing using loc
 print(country_type.loc[country_type.index[0]])
 
-# Analyze rating distribution across Movies and TV Shows
 rating_distribution = df.groupby(["type", "rating"])["title"].nunique()
 
 print(rating_distribution)
 
-# Compare content types across rating categories
 rating_pivot = pd.pivot_table(
     df,
     index="rating",
@@ -524,7 +308,6 @@ rating_pivot = pd.pivot_table(
 
 print(rating_pivot)
 
-# Create pivot table by Country, Type and Rating
 country_rating_pivot = pd.pivot_table(
     relationship_df,
     index="country",
@@ -536,7 +319,6 @@ country_rating_pivot = pd.pivot_table(
 
 print(country_rating_pivot)
 
-# Analyze release-year-wise content distribution
 year_pivot = pd.pivot_table(
     df,
     index="release_year",
@@ -548,7 +330,6 @@ year_pivot = pd.pivot_table(
 
 print(year_pivot)
 
-# Unstack MultiIndex to compare content types by country
 print(country_type.unstack(fill_value=0))
 ```
 
